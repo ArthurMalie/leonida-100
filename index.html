@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#140b2e">
+  <meta name="description" content="Personal 100% completion tracker for Leonida">
+  <title>Leonida 100%</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Home">
+      <span class="brand-mark">100<small>%</small></span>
+      <span class="brand-text">LEONIDA<br><em>100% Tracker</em></span>
+    </a>
+    <div class="top-actions">
+      <button id="wakeBtn" class="icon-btn" title="Keep screen on" aria-label="Keep screen on">☀︎</button>
+      <a href="#/sync" class="icon-btn" title="Sync with game" aria-label="Sync with game">⟳</a>
+      <a href="#/settings" class="icon-btn" title="Settings" aria-label="Settings">⚙︎</a>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <div id="toast" class="toast" hidden>
+    <span id="toastMsg"></span>
+    <button id="toastAction" type="button"></button>
+  </div>
+
+  <dialog id="itemDialog">
+    <form method="dialog" id="itemForm">
+      <h3 id="itemDialogTitle">Edit</h3>
+      <label>Custom name
+        <input id="itemName" type="text" placeholder="e.g. Fleeca – Ocean Drive" autocomplete="off">
+      </label>
+      <label>Region
+        <select id="itemRegion"></select>
+      </label>
+      <label>Note
+        <textarea id="itemNote" rows="3" placeholder="Where exactly, tips…"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" type="submit" class="btn ghost">Cancel</button>
+        <button value="save" type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
