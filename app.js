@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.1.1';
   const KEY = 'leonida100.progress.v1';
   const GUIDE = 'https://game-checklists.com/gta6/';
   const CAT = window.CATALOG;
@@ -241,7 +241,9 @@
         <div class="bar"><i id="detailBar"></i></div>
         ${t.note ? `<p class="task-note">${esc(t.note)}</p>` : ''}
         ${t.type === 'list' ? `
-        <div class="base-row">
+        <button class="base-toggle" id="baseToggle" type="button" aria-expanded="false">
+          <span>Done before tracking: <b id="baseInline"></b></span><span class="chev">▾</span></button>
+        <div class="base-row" id="baseRow" hidden>
           <div class="lbl"><b>Done before tracking</b>Already done${bySections(t) ? ` (${unitWord(t)})` : ''}, not checked below</div>
           <div class="stepper"><button id="baseMinus" aria-label="minus">−</button><span id="baseVal"></span><button id="basePlus" aria-label="plus">+</button></div>
         </div>` : ''}
@@ -280,6 +282,7 @@
     bar.style.background = met ? 'var(--teal)' : '';
     if (t.type !== 'list') return;
     $('#baseVal').textContent = state.base[t.id] || 0;
+    $('#baseInline').textContent = state.base[t.id] || 0;
     const et = $('#editTotal');
     if (et) et.onclick = () => {
       const v = prompt(`How many "${t.name}" exist in the game?`, nItems(t));
@@ -394,6 +397,12 @@
     if (rf) rf.onchange = () => { dRegion = rf.value; renderItems(t); };
     const dq = $('#dq');
     if (dq) dq.oninput = () => { dQuery = dq.value; renderItems(t); };
+    $('#baseToggle').onclick = () => {
+      const row = $('#baseRow'), open = row.hidden;
+      row.hidden = !open;
+      $('#baseToggle').setAttribute('aria-expanded', String(open));
+      $('#baseToggle').classList.toggle('open', open);
+    };
     $('#baseMinus').onclick = () => { state.base[t.id] = Math.max(0, (state.base[t.id] || 0) - 1); save(); updateHead(t); };
     $('#basePlus').onclick = () => { state.base[t.id] = (state.base[t.id] || 0) + 1; save(); updateHead(t); };
 

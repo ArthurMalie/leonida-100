@@ -154,7 +154,8 @@ select.search { flex: 0 1 auto; min-width: 0; }
 
 .money-box { margin-top: 14px; display: grid; gap: 10px; }
 .money-input { display: flex; gap: 8px; }
-.money-input input { flex: 1; font: 800 22px var(--cond); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); }
+.money-input .btn { flex: none; }
+.money-input input { flex: 1; min-width: 0; width: 100%; font: 800 22px var(--cond); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); }
 .quick { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .btn { border: 1px solid var(--line); background: var(--bg2); padding: 11px 16px; border-radius: 12px; cursor: pointer; font: 700 14px var(--cond); text-transform: uppercase; letter-spacing: .6px; }
@@ -237,3 +238,15 @@ dialog input, dialog select, dialog textarea { font: 15px system-ui, sans-serif;
 .facts { color: var(--muted); font-size: 13px; }
 a.btn { display: block; color: var(--text); }
 dialog input, dialog select, dialog textarea { width: 100%; }
+
+/* v1.1.1 */
+body { overflow-x: clip; }
+.base-toggle {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  margin-top: 12px; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line);
+  background: none; color: var(--muted); font: 600 13px var(--cond); text-transform: uppercase; letter-spacing: .6px; cursor: pointer;
+}
+.base-toggle b { color: var(--text); }
+.base-toggle .chev { color: var(--teal); transition: transform .15s; transform: rotate(-90deg); }
+.base-toggle.open .chev { transform: none; }
+.base-toggle + .base-row { border-top: 0; margin-top: 6px; padding-top: 4px; }
