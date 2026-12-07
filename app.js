@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.1';
+  const APP_VERSION = '1.1.2';
   const KEY = 'leonida100.progress.v1';
   const GUIDE = 'https://game-checklists.com/gta6/';
   const CAT = window.CATALOG;
@@ -174,7 +174,7 @@
       if (!tasks.length) continue;
       const gm = g.tasks.filter(isMet).length;
       groupsHtml += `<section class="group"><div class="group-head"><h2>${esc(g.name)}</h2>
-        <span class="meta">${gm} / ${g.tasks.length} met</span></div>${tasks.map(taskRow).join('')}</section>`;
+        <span class="meta">${gm} / ${g.tasks.length}</span></div>${tasks.map(taskRow).join('')}</section>`;
     }
     if (!groupsHtml) groupsHtml = `<div class="empty">${f === 'todo' ? 'Nothing left. 100% — congrats! 🌴' : 'No match.'}</div>`;
 

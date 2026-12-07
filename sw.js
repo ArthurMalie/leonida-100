@@ -1,6 +1,6 @@
 // Network-first: always fresh when online, works offline from cache.
 // Bump CACHE when files are added/removed.
-const CACHE = 'leonida100-v3';
+const CACHE = 'leonida100-v4';
 const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'locations.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 
