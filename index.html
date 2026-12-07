@@ -34,8 +34,13 @@
   <dialog id="itemDialog">
     <form method="dialog" id="itemForm">
       <h3 id="itemDialogTitle">Edit</h3>
+      <div id="itemFacts" class="facts"></div>
+      <div class="stack" style="margin:10px 0 14px">
+        <button id="itemToggle" type="button" class="btn wide primary">Mark as done</button>
+        <a id="itemGuide" class="btn wide ghost" target="_blank" rel="noopener" style="text-align:center">Open in guide (description &amp; map) ↗</a>
+      </div>
       <label>Custom name
-        <input id="itemName" type="text" placeholder="e.g. Fleeca – Ocean Drive" autocomplete="off">
+        <input id="itemName" type="text" placeholder="Optional" autocomplete="off">
       </label>
       <label>Region
         <select id="itemRegion"></select>
@@ -50,6 +55,7 @@
     </form>
   </dialog>
 
+  <script src="locations.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
