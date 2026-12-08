@@ -56,7 +56,7 @@ window.CATALOG = {
         { id: "unique-races", name: "Unique Races Won", type: "list", required: 30, total: 40, totalKnown: true },
         { id: "race-challenges", name: "Race Challenge Gold Medals", type: "list", required: 10, total: 13, totalKnown: true },
         {
-          id: "shooting-range", name: "Shooting Range Gold Medals", type: "list", required: 42, total: 42, totalKnown: true, note: "Griffin (Vice City): 6 courses x 3 tiers. Rodgers Ranch (Port Gellhorn): 6 courses x 4 tiers." },
+          id: "shooting-range", name: "Shooting Range Gold Medals", type: "list", sortAlpha: false, required: 42, total: 42, totalKnown: true, note: "Griffin (Vice City): 6 courses x 3 tiers. Rodgers Ranch (Port Gellhorn): 6 courses x 4 tiers." },
         { id: "video-games", name: "Video Games Played", type: "list", required: 4, total: 4, totalKnown: true },
         { id: "pool", name: "Pool Opponents Defeated", type: "list", required: 5, total: 7, totalKnown: true },
         { id: "mini-golf", name: "Mini Golf Locations Played", type: "list", required: 2, total: 3, totalKnown: true },

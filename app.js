@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.2';
+  const APP_VERSION = '1.1.3';
   const KEY = 'leonida100.progress.v1';
   const GUIDE = 'https://game-checklists.com/gta6/';
   const CAT = window.CATALOG;
@@ -96,6 +96,8 @@
     if (m.region) region = REGIONS.indexOf(m.region);
     return { name: m.name || name, origName: name, custom: !!m.name, sec, region, marker, link, note: m.note || '' };
   }
+
+  const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
   // ---------- utils ----------
   const $ = s => document.querySelector(s);
@@ -352,6 +354,7 @@
     if (t.secs) {
       t.secs.forEach((s, si) => {
         const shown = s.items.filter(pass);
+        if (t.sortAlpha !== false) shown.sort((x, y) => collator.compare(info(t, x).name, info(t, y).name));
         if (!shown.length) return;
         const folded = !filtering && isCollapsed(t, si);
         const sd = secDone(t, s);
